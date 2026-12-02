@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import PetForm, { unpackExtras } from "../components/PetForm";
+import { API_URL } from "../services/config";
 import "./CadastrarPet.css";
-
-const API_URL = "http://localhost:3000/api";
 
 const formatDate = (d) => (d ? d.split("-").reverse().join("/") : "");
 

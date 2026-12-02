@@ -1,6 +1,7 @@
 import { getToken } from "./auth";
+import { API_URL } from "./config";
 
-const API_URL = "http://localhost:3000/api/reports";
+const REPORTS_API_URL = `${API_URL}/reports`;
 
 export async function authenticatedFetch(url, options = {}) {
   const token = getToken();
@@ -29,20 +30,20 @@ export async function authenticatedFetch(url, options = {}) {
 }
 
 export const createAuthenticatedPet = (pet) =>
-  authenticatedFetch(API_URL, {
+  authenticatedFetch(REPORTS_API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(pet),
   });
 
 export const updateAuthenticatedPet = (id, pet) =>
-  authenticatedFetch(`${API_URL}/${id}`, {
+  authenticatedFetch(`${REPORTS_API_URL}/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(pet),
   });
 
 export const deleteAuthenticatedPet = (id) =>
-  authenticatedFetch(`${API_URL}/${id}`, {
+  authenticatedFetch(`${REPORTS_API_URL}/${id}`, {
     method: "DELETE",
   });

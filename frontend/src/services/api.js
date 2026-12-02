@@ -1,9 +1,11 @@
 
 import { getToken } from "./auth";
-const API_URL = "http://localhost:3000/api/reports";
+import { API_URL } from "./config";
+
+const REPORTS_API_URL = `${API_URL}/reports`;
 
 export async function getPets() {
-const response = await fetch(API_URL);
+const response = await fetch(REPORTS_API_URL);
 
 if (!response.ok) {
 throw new Error("Não foi possível carregar os registros.");
@@ -14,7 +16,7 @@ return response.json();
 }
 
 export async function getPetById(id) {
-const response = await fetch(`${API_URL}/${id}`);
+const response = await fetch(`${REPORTS_API_URL}/${id}`);
 
 if (!response.ok) {
 throw new Error("Registro não encontrado.");
@@ -24,7 +26,7 @@ return response.json();
 }
 
 export async function createPet(pet) {
-const response = await fetch(API_URL, {
+const response = await fetch(REPORTS_API_URL, {
 method: "POST",
 headers: {
 "Content-Type": "application/json",
@@ -40,7 +42,7 @@ return response.json();
 }
 
 export async function updatePet(id, pet) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetch(`${REPORTS_API_URL}/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -57,7 +59,7 @@ export async function updatePet(id, pet) {
 }
 
 export async function deletePet(id) {
-const response = await fetch(`${API_URL}/${id}`, {
+const response = await fetch(`${REPORTS_API_URL}/${id}`, {
 method: "DELETE",
 });
 
