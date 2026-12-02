@@ -3,12 +3,8 @@ import { useCallback, useEffect, useState } from "react";
 
 import PetForm, { unpackExtras } from "../components/PetForm";
 import { getToken, logout } from "../services/auth";
-
+import { API_URL } from "../services/config";
 import "./CadastrarPet.css";
-
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api"
-).replace(/\/$/, "");
 
 const formatDate = (date) => {
   if (!date) return "Não informada";

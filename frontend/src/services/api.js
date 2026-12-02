@@ -1,9 +1,5 @@
-
 import { authenticatedFetch } from "./authenticatedApi";
-
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api"
-).replace(/\/$/, "");
+import { API_URL } from "./config";
 
 const REPORTS_URL = `${API_URL}/reports`;
 

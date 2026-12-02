@@ -1,7 +1,5 @@
-
-const BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api"
-).replace(/\/$/, "");
+import { API_URL } from "./config";
+const BASE_URL = API_URL;
 
 // Recuperar token de sesión
 export const getToken = () => localStorage.getItem("token");
