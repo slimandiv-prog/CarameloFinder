@@ -1,9 +1,14 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
+require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 
 // Localizacao do banco de dados
-const dbPath = path.join(__dirname, '../../caramelofinder.db');
+const dbPath = process.env.DB_PATH
+    ? path.resolve(process.env.DB_PATH)
+    : path.join(__dirname, '../../caramelofinder.db');
+
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
 // Criar ou abrir o banco de dados
 const db = new Database(dbPath);
